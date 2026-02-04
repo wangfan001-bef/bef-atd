@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>打卡</title>
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1976d2">
+</head>
+
+<body>
+  <h2>考勤打卡</h2>
+
+  <input id="empId" placeholder="員工編號"><br><br>
+  <input id="name" placeholder="姓名"><br><br>
+
+  <button onclick="clock('IN')">上班</button>
+  <button onclick="clock('OUT')">下班</button>
+
+  <p id="msg"></p>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/XXXX/exec';
+
+function clock(action) {
+  fetch(API_URL, {
+    method: 'POST',
+    body: JSON.stringify({
+      employee_id: empId.value,
+      name: name.value,
+      action: action
+    })
+  })
+  .then(r => r.json())
+  .then(() => msg.innerText = '打卡完成')
+  .catch(() => msg.innerText = '失敗');
+}
+</script>
+</body>
+</html>
