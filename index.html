@@ -21,21 +21,27 @@
   <p id="msg"></p>
 
 <script>
-const API_URL = 'https://script.google.com/macros/s/XXXX/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbx84SOG4QGpRY5UW8GSPdjjqBA0EpFNjJmcr_nuCB3XzlUC8QDBX2Rqxa8FaOgG8KnBzw/exec';
+
 
 function clock(action) {
   fetch(API_URL, {
-    method: 'POST',
+    method: "POST",
     body: JSON.stringify({
-      employee_id: empId.value,
-      name: name.value,
+      employee_id: document.getElementById("empId").value,
+      name: document.getElementById("name").value,
       action: action
     })
   })
   .then(r => r.json())
-  .then(() => msg.innerText = '打卡完成')
-  .catch(() => msg.innerText = '失敗');
+  .then(() => {
+    document.getElementById("msg").innerText = "打卡成功";
+  })
+  .catch(() => {
+    document.getElementById("msg").innerText = "連線失敗";
+  });
 }
 </script>
+
 </body>
 </html>
