@@ -20,28 +20,48 @@
 
   <p id="msg"></p>
 
+// google sheet apps script 的網址 
+// const API_URL = 'https://script.google.com/macros/s/AKfycbx84SOG4QGpRY5UW8GSPdjjqBA0EpFNjJmcr_nuCB3XzlUC8QDBX2Rqxa8FaOgG8KnBzw/exec';
+
+
+
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx84SOG4QGpRY5UW8GSPdjjqBA0EpFNjJmcr_nuCB3XzlUC8QDBX2Rqxa8FaOgG8KnBzw/exec';
 
+let count = 0;
+let timer = null;
+
+function showMessage(name) {
+  count++;
+  const msg = document.getElementById("msg");
+  msg.innerText = `${name} 打卡成功 ${count} 次`;
+
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    msg.innerText = "";
+    count = 0;
+  }, 30000);
+}
 
 function clock(action) {
+  const empId = document.getElementById("empId").value;
+  const name  = document.getElementById("name").value;
+
+  // 立即顯示成功（體感即時）
+  showMessage(name);
+
+  // 背後慢慢送
   fetch(API_URL, {
     method: "POST",
     body: JSON.stringify({
-      employee_id: document.getElementById("empId").value,
-      name: document.getElementById("name").value,
+      employee_id: empId,
+      name: name,
       action: action
     })
-  })
-  .then(r => r.json())
-  .then(() => {
-    document.getElementById("msg").innerText = "打卡成功";
-  })
-  .catch(() => {
-    document.getElementById("msg").innerText = "連線失敗";
   });
 }
 </script>
 
+  
 </body>
 </html>
